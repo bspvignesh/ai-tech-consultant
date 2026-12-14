@@ -1,0 +1,7 @@
+[
+  {"id":"IN-001","category":"how-to","expected":"How-to","passed":null},
+  {"id":"IN-002","category":"troubleshooting","expected":"Troubleshooting","passed":null},
+  {"id":"IN-003","category":"refund","expected":"Refund","passed":null},
+  {"id":"IN-004","category":"quote","expected":"Quote","passed":null},
+  {"id":"IN-005","category":"complaint","expected":"Complaint","passed":null}
+]

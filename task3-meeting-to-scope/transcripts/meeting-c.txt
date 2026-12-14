@@ -1,0 +1,7 @@
+Meeting C - Follow-up and scope change
+Date: 2026-12-12
+Linked project: Website search upgrade
+Client: Please remove the location filter from the original scope.
+Client: Also add support for a new brand filter and retain the mobile experience.
+Client: We have moved the expected delivery date forward by two weeks.
+Consultant: We will compare these decisions with the approved baseline and flag the new filter for quotation.

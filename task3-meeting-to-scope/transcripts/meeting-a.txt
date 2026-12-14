@@ -1,0 +1,7 @@
+Meeting A - Website improvements
+Date: 2026-12-09
+Client: Our website search is not great. Customers struggle to find products.
+Consultant: Which changes are you considering?
+Client: We need better search relevance and filters for category, location, and price. The mobile experience should work well too.
+Consultant: Are AI search or custom ranking required?
+Client: AI would be nice, but we cannot confirm it yet.

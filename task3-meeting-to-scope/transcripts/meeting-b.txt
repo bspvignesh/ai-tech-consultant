@@ -1,0 +1,7 @@
+Meeting B - E-commerce workflow
+Date: 2026-12-10
+Client: We need checkout changes and order notification improvements.
+Consultant: Which payment provider do you use?
+Client: Stripe is the preferred provider. We also need a deposit option and delayed capture.
+Consultant: Are these external integrations confirmed?
+Client: Not yet. We will provide provider account details after contract approval.

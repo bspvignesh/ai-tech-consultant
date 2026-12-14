@@ -1,0 +1,25 @@
+task,case_id,model,expected,actual,quality,latency_ms,cost,passed,failure_reason
+knowledge,KB-001,pending-primary-domain,answered,pending,pending,pending,pending,pending,Not run
+knowledge,KB-002,pending-logo-format,answered,pending,pending,pending,pending,pending,Not run
+knowledge,KB-003,pending-search-filter,answered,pending,pending,pending,pending,pending,Not run
+knowledge,KB-004,pending-payment-gateway,answered,pending,pending,pending,pending,pending,Not run
+knowledge,KB-005,pending-unknown-topic,insufficient_evidence,pending,pending,pending,pending,pending,Not run
+knowledge,KB-006,pending-crawler-resume,resumed,pending,pending,pending,pending,pending,Not run
+knowledge,KB-007,pending-removed-article,deactivated,pending,pending,pending,pending,pending,Not run
+knowledge,KB-008,pending-invalid-request,error,pending,pending,pending,pending,pending,Not run
+inbox,IN-001,pending-how-to,how-to,pending,pending,pending,pending,pending,Not run
+inbox,IN-002,pending-troubleshooting,troubleshooting,pending,pending,pending,pending,pending,Not run
+inbox,IN-003,pending-refund,refund,pending,pending,pending,pending,pending,Not run
+inbox,IN-004,pending-quote,quote,pending,pending,pending,pending,pending,Not run
+inbox,IN-005,pending-complaint,complaint,pending,pending,pending,pending,pending,Not run
+inbox,IN-006,pending-edit-reset,zero-count,pending,pending,pending,pending,pending,Not run
+inbox,IN-007,pending-autonomy-block,blocked,pending,pending,pending,pending,pending,Not run
+inbox,IN-008,pending-service-down,failure-visible,pending,pending,pending,pending,pending,Not run
+scope,SC-001,pending-requirement,structured,pending,pending,pending,pending,pending,Not run
+scope,SC-002,pending-follow-up,changed,pending,pending,pending,pending,pending,Not run
+scope,SC-003,pending-added,added,pending,pending,pending,pending,pending,Not run
+scope,SC-004,pending-removed,removed,pending,pending,pending,pending,pending,Not run
+scope,SC-005,pending-modified,modified,pending,pending,pending,pending,pending,Not run
+scope,SC-006,pending-estimate,range,pending,pending,pending,pending,pending,Not run
+scope,SC-007,pending-unapproved,blocked,pending,pending,pending,pending,pending,Not run
+scope,SC-008,pending-knowledge-down,needs-clarification,pending,pending,pending,pending,pending,Not run

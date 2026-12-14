@@ -1,0 +1,79 @@
+services:
+  knowledge-brain:
+    build:
+      context: ./task1-knowledge-brain
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in .env}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      API_ACCESS_TOKEN: ${API_ACCESS_TOKEN:?Set API_ACCESS_TOKEN in .env}
+      KNOWLEDGE_BRAIN_DB: /data/knowledge.sqlite
+    volumes:
+      - knowledge-data:/data
+    expose:
+      - "8004"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; req=urllib.request.Request('http://127.0.0.1:8004/health',headers={'Authorization':'Bearer '+os.environ['API_ACCESS_TOKEN']}); urllib.request.urlopen(req,timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  meeting-scope:
+    build:
+      context: ./task3-meeting-to-scope
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in .env}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      API_ACCESS_TOKEN: ${API_ACCESS_TOKEN:?Set API_ACCESS_TOKEN in .env}
+      KNOWLEDGE_API_URL: http://knowledge-brain:8004
+      SCOPE_DB_PATH: /data/scope.sqlite
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+    volumes:
+      - scope-data:/data
+    expose:
+      - "8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; req=urllib.request.Request('http://127.0.0.1:8002/openapi.json',headers={'Authorization':'Bearer '+os.environ['API_ACCESS_TOKEN']}); urllib.request.urlopen(req,timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+    environment:
+      NODE_ENV: production
+      KNOWLEDGE_API_URL: http://knowledge-brain:8004
+      SCOPE_SERVICE_URL: http://meeting-scope:8002
+      API_ACCESS_TOKEN: ${API_ACCESS_TOKEN:?Set API_ACCESS_TOKEN in .env}
+      GROQ_API_KEY: ${GROQ_API_KEY:?Set GROQ_API_KEY in .env}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      APP_BASIC_AUTH_USER: ${APP_BASIC_AUTH_USER:?Set APP_BASIC_AUTH_USER in .env}
+      APP_BASIC_AUTH_PASSWORD: ${APP_BASIC_AUTH_PASSWORD:?Set APP_BASIC_AUTH_PASSWORD in .env}
+      INBOX_DB_PATH: /app/data/inbox.sqlite
+    depends_on:
+      knowledge-brain:
+        condition: service_healthy
+      meeting-scope:
+        condition: service_healthy
+    volumes:
+      - inbox-data:/app/data
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "const h='Basic '+Buffer.from(process.env.APP_BASIC_AUTH_USER+':'+process.env.APP_BASIC_AUTH_PASSWORD).toString('base64');fetch('http://127.0.0.1:3000/api/knowledge/health',{headers:{authorization:h}}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  knowledge-data:
+  scope-data:
+  inbox-data:

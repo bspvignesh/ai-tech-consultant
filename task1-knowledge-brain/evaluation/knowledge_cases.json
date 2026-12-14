@@ -1,0 +1,7 @@
+[
+  {"id":"KB-001","question":"How do I change the primary domain?","expected":"answered","passed":null},
+  {"id":"KB-002","question":"Which logo formats are supported?","expected":"answered","passed":null},
+  {"id":"KB-003","question":"How do I configure category filters?","expected":"answered","passed":null},
+  {"id":"KB-004","question":"Can I use Stripe?","expected":"answered","passed":null},
+  {"id":"KB-005","question":"What is the quantum firewall setting?","expected":"insufficient_evidence","passed":null}
+]
